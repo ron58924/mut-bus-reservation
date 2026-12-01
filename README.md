@@ -53,6 +53,16 @@ client/  (React + Vite)  ──HTTP/JSON──▶  server/  (Express REST API)  
 - **48 REST API endpoints**, grouped into auth, users/roles/permissions, booking, driver, admin, and reports
 - **14 database tables**: `users`, `roles`, `screens`, `role_permissions`, `departments`, `routes`, `route_details`, `stations`, `vehicles`, `vehicle_types`, `schedules`, `trip_logs`, `bookings`, `booking_details`
 
+### Database design
+
+![ER diagram](docs/er-diagram.png)
+
+- A **schedule** is one bus trip on a route. When it is created, the server adds one **trip log** row for every stop on the route, with the expected arrival time.
+- A **booking** belongs to a user and holds the QR code. Its **booking details** point to a pickup and a drop-off **trip log**, not just to a station. That is what lets the system count seats per route segment.
+- Users, roles, and screens form the permission system: `role_permissions` lists which screens each role can open.
+
+The full schema is in [`database/schema.sql`](database/schema.sql), and the editable diagram is in [`docs/er-diagram.drawio`](docs/er-diagram.drawio).
+
 ### Pages and access control
 
 Each page is protected by a screen code. An admin decides which roles can open which screens on the Permission page.
@@ -71,7 +81,11 @@ Each page is protected by a screen code. An admin decides which roles can open w
 
 ### Prerequisites
 - Node.js 20 or newer
-- An Oracle Database instance with the project schema
+- An Oracle Database instance
+
+### 0. Database
+
+Run [`database/schema.sql`](database/schema.sql) on an empty schema. In SQL Developer, open the file and press **F5** (Run Script). It creates all 14 tables in the right order.
 
 ### 1. Back-end
 
@@ -108,7 +122,12 @@ The front-end calls the API at `http://localhost:5000`.
 ## Project Structure
 
 ```
-Mini_Project/
+mut-bus-reservation/
+├── database/
+│   └── schema.sql               # CREATE TABLE script for all 14 tables
+├── docs/
+│   ├── er-diagram.png
+│   └── er-diagram.drawio
 ├── client/
 │   └── src/
 │       ├── Booking.jsx          # passenger search, booking, QR tickets
