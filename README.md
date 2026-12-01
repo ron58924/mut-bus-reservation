@@ -4,10 +4,19 @@ A full-stack web app for booking shuttle buses around the Nong Chok area for stu
 
 Built as a course project by an 8-person team in Year 3, Semester 1 (October 2026). Score: **27.6 / 30**.
 
-<!-- Add screenshots here, e.g.
-![Booking page](docs/screenshots/booking.png)
-![Driver check-in](docs/screenshots/driver.png)
--->
+![Searching for a trip](docs/screenshots/01-search.png)
+
+## Screenshots
+
+| QR-code ticket | Driver: stops and check-in |
+|---|---|
+| ![Ticket](docs/screenshots/02-ticket.png) | ![Driver page](docs/screenshots/03-driver.png) |
+
+| Admin: schedules | Usage report |
+|---|---|
+| ![Schedule manager](docs/screenshots/04-schedule.png) | ![Report](docs/screenshots/05-report.png) |
+
+<p align="center"><img src="docs/screenshots/06-mobile.png" alt="Booking page on mobile" width="260"></p>
 
 ## Features
 
